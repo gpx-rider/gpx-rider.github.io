@@ -54,7 +54,7 @@ import {
 } from "./route/profile-ui.mjs";
 import { persistRideLog, restoreRideLog, rideLogSummary } from "./ride/recorder.mjs";
 import { confirmClearRideData, downloadFitFile, updateRecordingUi } from "./ride/recording-ui.mjs";
-import { loadGpxFile, loadGpxFromUrl } from "./route/route-load.mjs";
+import { loadGpxFile, loadGpxFromUrl, loadRideWithGpsUrl } from "./route/route-load.mjs";
 import {
   openSettings,
   resetRenderingToDefaults,
@@ -164,6 +164,7 @@ async function startApp() {
     getDistanceUnits: () => state.distanceUnits,
     getMaps3d: () => state.maps3d,
     getMapLabelsEnabled: () => state.mapLabelsEnabled,
+    onLoadRideWithGpsUrl: loadRideWithGpsUrl,
   });
 }
 

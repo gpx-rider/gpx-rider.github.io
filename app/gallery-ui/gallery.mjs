@@ -56,6 +56,7 @@ export async function initGallery(onLoadRoute, {
   getDistanceUnits = () => "metric",
   getMaps3d = () => null,
   getMapLabelsEnabled = () => false,
+  onLoadRideWithGpsUrl = null,
 } = {}) {
   let routes;
   try {
@@ -75,6 +76,9 @@ export async function initGallery(onLoadRoute, {
     closeBtn: document.getElementById("galleryCloseBtn"),
     browseBtn: document.getElementById("browseGalleryBtn"),
     browseCount: document.getElementById("browseGalleryCount"),
+    rwgpsBtn: document.getElementById("loadRideWithGpsBtn"),
+    rwgpsForm: document.getElementById("rideWithGpsForm"),
+    rwgpsInput: document.getElementById("rideWithGpsInput"),
   };
   previewServices = { getMaps3d, getMapLabelsEnabled };
 
@@ -99,6 +103,7 @@ export async function initGallery(onLoadRoute, {
     void startGalleryPreviews();
   });
   els.closeBtn.addEventListener("click", () => els.dialog.close());
+  wireRideWithGpsLoader(onLoadRideWithGpsUrl);
 
   // A specific route requested via the app URL (e.g. the landing page's
   // "Launch GPX Rider" deep-link, ?route=<id>) always wins over a restored
@@ -124,6 +129,33 @@ function galleryRouteMetadata(route) {
     description: route.description,
     previewCamera: route.previewCamera,
   };
+}
+
+// The "Load RideWithGPS…" affordance in the gallery header: toggles the inline
+// URL form, and on submit hands the URL to the route loader (route-load.mjs),
+// which fetches the RWGPS .json, converts it, and applies it like any GPX.
+function wireRideWithGpsLoader(onLoadRideWithGpsUrl) {
+  if (!els.rwgpsBtn || !els.rwgpsForm || !els.rwgpsInput || !onLoadRideWithGpsUrl) return;
+
+  els.rwgpsBtn.addEventListener("click", () => {
+    const showing = !els.rwgpsForm.hidden;
+    els.rwgpsForm.hidden = showing;
+    if (!showing) els.rwgpsInput.focus();
+  });
+
+  els.rwgpsForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const url = els.rwgpsInput.value.trim();
+    if (!url) return;
+    els.rwgpsInput.disabled = true;
+    try {
+      await onLoadRideWithGpsUrl(url);
+      els.rwgpsForm.hidden = true;
+      els.rwgpsInput.value = "";
+    } finally {
+      els.rwgpsInput.disabled = false;
+    }
+  });
 }
 
 function refreshCards(getCurrentRouteName, getDistanceUnits) {

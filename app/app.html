@@ -959,8 +959,13 @@
           <span id="galleryTitle" class="gallery-title">Route gallery</span>
           <span id="galleryCount" class="gallery-count">0 ROUTES</span>
         </div>
+        <form id="rideWithGpsForm" class="gallery-rwgps-form" hidden>
+          <input id="rideWithGpsInput" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Paste a RideWithGPS route URL" aria-label="RideWithGPS route URL">
+          <button id="rideWithGpsLoadBtn" type="submit" class="btn btn-blue btn-sm">Load</button>
+        </form>
         <div class="gallery-head-actions">
           <span id="galleryAttribution" class="gallery-attribution"></span>
+          <button id="loadRideWithGpsBtn" type="button" class="btn btn-ghost btn-sm">Load RideWithGPS…</button>
           <button id="galleryCloseBtn" type="button" class="icon-btn" title="Close gallery" aria-label="Close gallery">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"></line><line x1="19" y1="5" x2="5" y2="19"></line></svg>
           </button>

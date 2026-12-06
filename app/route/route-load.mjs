@@ -19,6 +19,11 @@ import {
   routeTotalAscent,
   routeTotalDistance,
 } from "./route.mjs";
+import {
+  rideWithGpsJsonUrl,
+  rideWithGpsRouteName,
+  rideWithGpsToRoutePoints,
+} from "./ridewithgps.mjs";
 import { renderRoute } from "../map/route-render.mjs";
 import { prefetchTerrainAround } from "../map/terrain-tiles.mjs";
 import { els, state, updateProgressLabel } from "../core/state.mjs";
@@ -47,9 +52,39 @@ function filenameToRouteName(filename) {
 
 export function applyGpxText(text, { overrideName = null, fallbackName = null, galleryMetadata = null } = {}) {
   const { points: route, name: gpxName } = parseGpx(text);
+  applyRoutePoints(route, { overrideName, fallbackName, galleryMetadata });
+}
+
+// Load a route from a RideWithGPS route URL. The .json suffix is inserted into
+// the path (before any query args) to hit the RWGPS JSON API, which honors the
+// shared privacy_code; the track points are converted and applied through the
+// same route pipeline as a GPX file.
+export async function loadRideWithGpsUrl(url) {
+  let doc;
+  try {
+    const response = await fetch(rideWithGpsJsonUrl(url));
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    doc = await response.json();
+  } catch (error) {
+    console.error("[route-load] RideWithGPS fetch failed", error);
+    updateProgressLabel("Could not load that RideWithGPS route. Check the URL and that the route is public or has a valid privacy code.");
+    return;
+  }
+
+  const route = rideWithGpsToRoutePoints(doc);
+  const name = rideWithGpsRouteName(doc);
+  applyRoutePoints(route, { overrideName: name });
+}
+
+// The shared route-application pipeline: every loaded route (GPX file/URL or
+// RideWithGPS) goes through here, so state, overview, climbs, profile, terrain
+// prefetch, and persistence stay identical across sources.
+function applyRoutePoints(parsedRoute, { overrideName = null, fallbackName = null, galleryMetadata = null } = {}) {
+  const route = parsedRoute;
+  const gpxName = overrideName;
 
   if (route.length < 2) {
-    updateProgressLabel("That GPX file does not contain enough track points.");
+    updateProgressLabel("That route does not contain enough track points.");
     return;
   }
 
