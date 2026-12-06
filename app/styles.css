@@ -2591,19 +2591,16 @@ input[type="color"] {
   gap: 12px;
 }
 
-/* Inline RideWithGPS URL form in the gallery header (toggled by the
+/* Inline RideWithGPS URL form in the top bar (toggled by the
    "Load RideWithGPS…" button). */
-.gallery-rwgps-form {
+.top-bar-rwgps-form {
   display: flex;
   align-items: center;
   gap: 8px;
-  flex: 1 1 auto;
-  max-width: 520px;
 }
 
-.gallery-rwgps-form input[type="url"] {
-  flex: 1 1 auto;
-  min-width: 0;
+.top-bar-rwgps-form input[type="url"] {
+  width: 260px;
   padding: 8px 12px;
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -2612,7 +2609,7 @@ input[type="color"] {
   font: 400 13px/1 var(--font-ui);
 }
 
-.gallery-rwgps-form input[type="url"]::placeholder {
+.top-bar-rwgps-form input[type="url"]::placeholder {
   color: var(--faint);
 }
 

@@ -30,6 +30,12 @@
             Browse gallery
             <span id="browseGalleryCount" class="count-badge">0</span>
           </button>
+          <form id="rideWithGpsForm" class="top-bar-rwgps-form" hidden>
+            <input id="rideWithGpsInput" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Paste a RideWithGPS route URL" aria-label="RideWithGPS route URL">
+            <button id="rideWithGpsLoadBtn" type="submit" class="btn btn-blue btn-sm">Load</button>
+            <button id="rideWithGpsCancelBtn" type="button" class="btn btn-ghost btn-sm" aria-label="Cancel">✕</button>
+          </form>
+          <button id="loadRideWithGpsBtn" type="button" class="btn btn-ghost">Load RideWithGPS…</button>
         </div>
         <button id="settingsBtn" type="button" class="btn btn-ghost">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
@@ -959,13 +965,8 @@
           <span id="galleryTitle" class="gallery-title">Route gallery</span>
           <span id="galleryCount" class="gallery-count">0 ROUTES</span>
         </div>
-        <form id="rideWithGpsForm" class="gallery-rwgps-form" hidden>
-          <input id="rideWithGpsInput" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Paste a RideWithGPS route URL" aria-label="RideWithGPS route URL">
-          <button id="rideWithGpsLoadBtn" type="submit" class="btn btn-blue btn-sm">Load</button>
-        </form>
         <div class="gallery-head-actions">
           <span id="galleryAttribution" class="gallery-attribution"></span>
-          <button id="loadRideWithGpsBtn" type="button" class="btn btn-ghost btn-sm">Load RideWithGPS…</button>
           <button id="galleryCloseBtn" type="button" class="icon-btn" title="Close gallery" aria-label="Close gallery">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"></line><line x1="19" y1="5" x2="5" y2="19"></line></svg>
           </button>
