@@ -54,7 +54,7 @@ import {
 } from "./route/profile-ui.mjs";
 import { persistRideLog, restoreRideLog, rideLogSummary } from "./ride/recorder.mjs";
 import { confirmClearRideData, downloadFitFile, updateRecordingUi } from "./ride/recording-ui.mjs";
-import { loadGpxFile, loadGpxFromUrl } from "./route/route-load.mjs";
+import { loadGpxFile, loadGpxFromUrl, loadRideWithGpsUrl } from "./route/route-load.mjs";
 import {
   openSettings,
   resetRenderingToDefaults,
@@ -167,6 +167,42 @@ async function startApp() {
   });
 }
 
+// The top-bar "Load RideWithGPS…" button toggles an inline URL form; on submit
+// it hands the URL to the route loader (route-load.mjs), which fetches the
+// RWGPS .json, converts it, and applies it like any GPX.
+function wireRideWithGpsForm() {
+  const btn = document.getElementById("loadRideWithGpsBtn");
+  const form = document.getElementById("rideWithGpsForm");
+  const input = document.getElementById("rideWithGpsInput");
+  const cancelBtn = document.getElementById("rideWithGpsCancelBtn");
+  if (!btn || !form || !input) return;
+
+  const hideForm = () => {
+    form.hidden = true;
+    input.value = "";
+  };
+
+  btn.addEventListener("click", () => {
+    const showing = !form.hidden;
+    form.hidden = showing;
+    if (!showing) input.focus();
+  });
+  cancelBtn?.addEventListener("click", hideForm);
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const url = input.value.trim();
+    if (!url) return;
+    input.disabled = true;
+    try {
+      await loadRideWithGpsUrl(url);
+      hideForm();
+    } finally {
+      input.disabled = false;
+    }
+  });
+}
+
 function bindEvents() {
   els.settingsBtn.addEventListener("click", () => openSettings());
   els.mapSettingsShortcutBtn?.addEventListener("click", () => openSettings());
@@ -187,6 +223,7 @@ function bindEvents() {
     }
   });
   els.gpxFile.addEventListener("change", loadGpxFile);
+  wireRideWithGpsForm();
   els.speedInput.addEventListener("input", () => {
     updateSpeedOutput();
     saveRide();
