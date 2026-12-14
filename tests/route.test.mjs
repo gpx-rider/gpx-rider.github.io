@@ -121,8 +121,23 @@ test("ascentAt and descentAt interpolate cumulative climbing at a distance", () 
 
 test("gradeAt reports climbing and descending", () => {
   const route = enrichRoute(points);
-  assert.ok(gradeAt(route, route[1].distance / 2) > 0, "first leg climbs");
-  assert.ok(gradeAt(route, (route[1].distance + route[2].distance) / 2) < 0, "second leg descends");
+  // Use a small window so each leg is read on its own (the default 150 m
+  // window would span this toy route and net out the up-and-down).
+  const win = 5;
+  assert.ok(gradeAt(route, route[1].distance / 2, { lookaroundMeters: win }) > 0, "first leg climbs");
+  assert.ok(gradeAt(route, (route[1].distance + route[2].distance) / 2, { lookaroundMeters: win }) < 0, "second leg descends");
+});
+
+test("gradeAt averages over its lookaround window", () => {
+  const route = enrichRoute(points);
+  // The route climbs +5 m then drops -2 m over ~111 m each leg (~4.5% and
+  // -1.8%). A window small enough to fit one leg sees the raw local slope.
+  const raw = gradeAt(route, route[1].distance / 2, { lookaroundMeters: 5 });
+  assert.ok(raw > 0, "small window reads the local climb");
+  // A very wide window spans the whole up-and-down route and nets to near flat,
+  // confirming the grade is an integral over the window, not a point sample.
+  const wide = gradeAt(route, route[1].distance / 2, { lookaroundMeters: 5000 });
+  assert.ok(Math.abs(wide) < Math.abs(raw), "wide window nets out the undulation");
 });
 
 test("maxElevationNear reports the highest nearby track point", () => {

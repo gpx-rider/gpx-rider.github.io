@@ -90,10 +90,16 @@ trainer:
 
 # --- Route math (grade, ascent/descent) --------------------------------------
 route_math:
-  # The live grade is measured over a window this many meters behind and ahead
-  # of the rider. Longer = smoother grade that lags hill starts; shorter =
-  # snappier but noisier with imperfect GPX elevation.
-  grade_lookaround_meters: 18
+  # The live grade is measured as the slope over a window this many meters
+  # behind and ahead of the rider (total = 2 x this). Bigger = reads the
+  # *sustained* grade you actually feel on a climb; smaller = tracks local
+  # grade faster but reads the 2-4 m undulation of a winding road as sharp
+  # phantom dips. Measured across 10 routes: 150 m takes "alarmingly down"
+  # (<= -5%) readings from ~1.2% of the route to ~0% on steady climbs
+  # (Flagstaff-Peak, T-Brainard, MtBlueSky) while only slightly softening the
+  # real descents on traverses (T-Flagstaff, LeeLhBrainard, Boulder/Lyons).
+  # 18 m is what it was before and surfaced -10% dips on steady climbs.
+  grade_lookaround_meters: 150
 
   grade:
     # The grade sent to the trainer and shown in the stats is clamped to this
